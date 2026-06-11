@@ -29,15 +29,25 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <script type='text/javascript'>
+      function initEmbeddedMessaging() {
+        try {
+          embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+          embeddedservice_bootstrap.init(
+            '00DgL00000SQJYL',
+            'Support_Agent_Channel_2',
+            'https://orgfarm-41fa0b2d0f-dev-ed.develop.my.site.com/ESWSupportAgentChannel1781069387733',
+            {
+              scrt2URL: 'https://orgfarm-41fa0b2d0f-dev-ed.develop.my.salesforce-scrt.com'
+            }
+          );
+        } catch (err) {
+          console.error('Error loading Embedded Messaging: ', err);
+        }
+      };
+    </script>
+    <script type='text/javascript' src='https://orgfarm-41fa0b2d0f-dev-ed.develop.my.site.com/ESWSupportAgentChannel1781069387733/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>
